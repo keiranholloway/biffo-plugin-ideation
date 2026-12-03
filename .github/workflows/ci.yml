@@ -68,6 +68,9 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: '~> 1.9'
+          # The wrapper treats exit 2 as success (it means "changes present" to
+          # `plan -detailed-exitcode`), but `fmt` exits 2 on unparseable HCL.
+          terraform_wrapper: false
       - name: Terraform fmt check
         run: terraform fmt -check -recursive terraform
 
